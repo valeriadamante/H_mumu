@@ -64,10 +64,8 @@ def JetSelection(df, era):
     # jet_puID_cut = "&& (Jet_puId>0 || v_ops::pt(Jet_p4)>50)" if era.startswith("Run2") else ""
     df = df.Define("Jet_B0", f"""v_ops::pt(Jet_p4) > 25 && abs(v_ops::eta(Jet_p4))< 4.7 && ( Jet_jetId & 2 ) {jet_puID_cut} """)
     df = df.Define("Jet_B1", "RemoveOverlaps(Jet_p4, Jet_B0,{{Muon_p4},}, 2, 0.4)")
-    df = df.Define("Jet_Veto_loose", "Jet_B1 && abs(v_ops::eta(Jet_p4))< 2.5 && Jet_idbtagPNetB >= 1")
-    df = df.Define("Jet_Veto_medium", "Jet_Veto_loose && Jet_idbtagPNetB >= 2")
-    df = df.Define("Jet_Veto", "Jet_idx[Jet_Veto_medium].size()==0 || Jet_idx[Jet_Veto_loose].size()==2")
-    df = df.Filter("Jet_Veto","excl. events with two loose or one medium b-jet")
+    df = df.Define("Jet_Sel", "Jet_idx[Jet_B1].size()>0")
+    df = df.Filter("Jet_Sel","jet preselection")
     return df
 
 def GetMuMuCandidate(df):
