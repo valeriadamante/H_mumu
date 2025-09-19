@@ -234,7 +234,57 @@ JetObservables = [
 ]
 
 JetObservablesMC = ["hadronFlavour", "partonFlavour"]
-
+PhotonObservables = [
+    "Photon_cutBased",
+    "Photon_ecalPFClusterIso",
+    "Photon_electronIdx",
+    "Photon_electronVeto",
+    "Photon_energyErr",
+    "Photon_energyRaw",
+    "Photon_esEffSigmaRR",
+    "Photon_esEnergyOverRawE",
+    "Photon_eta",
+    "Photon_etaWidth",
+    "Photon_genPartFlav",
+    "Photon_genPartIdx",
+    "Photon_haloTaggerMVAVal",
+    "Photon_hasConversionTracks",
+    "Photon_hcalPFClusterIso",
+    "Photon_hoe",
+    "Photon_hoe_PUcorr",
+    "Photon_hoe_Tower",
+    "Photon_isScEtaEB",
+    "Photon_isScEtaEE",
+    "Photon_jetIdx",
+    "Photon_mvaID",
+    "Photon_mvaID_WP80",
+    "Photon_mvaID_WP90",
+    "Photon_pfChargedIso",
+    "Photon_pfChargedIsoPFPV",
+    "Photon_pfChargedIsoWorstVtx",
+    "Photon_pfPhoIso03",
+    "Photon_pfRelIso03_all_quadratic",
+    "Photon_pfRelIso03_chg_quadratic",
+    "Photon_phi",
+    "Photon_phiWidth",
+    "Photon_pixelSeed",
+    "Photon_pt",
+    "Photon_r9",
+    "Photon_s4",
+    "Photon_seedGain",
+    "Photon_seediEtaOriX",
+    "Photon_seediPhiOriY",
+    "Photon_sieie",
+    "Photon_sieip",
+    "Photon_sipip",
+    "Photon_superclusterEta",
+    "Photon_trkSumPtHollowConeDR03",
+    "Photon_trkSumPtSolidConeDR04",
+    "Photon_vidNestedWPBitmap",
+    "Photon_x_calo",
+    "Photon_y_calo",
+    "Photon_z_calo",
+]
 FSRPhotonObservables = [
     "FsrPhoton_dROverEt2",
     "FsrPhoton_electronIdx",
@@ -445,7 +495,11 @@ def addAllVariables(
         if jet_obs_name in dfw.df.GetColumnNames():
             dfw.DefineAndAppend(f"SelectedJet_{jetobs}", f"Jet_{jetobs}[Jet_B0]")
     for recoObsNew in (
-        PUObservables + FSRPhotonObservables + SoftActivityJetObservables
+        PUObservables
+        + FSRPhotonObservables
+        + SoftActivityJetObservables
+        + additional_VBFStudies_vars
+        + PhotonObservables
     ):  # additional_VBFStudies_vars+
         if recoObsNew in dfw.df.GetColumnNames():
             dfw.colToSave.extend([recoObsNew])
