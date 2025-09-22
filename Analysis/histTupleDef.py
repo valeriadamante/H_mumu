@@ -85,7 +85,7 @@ def DefineWeightForHistograms(
     dfw,
     uncName,
     uncScale,
-    sample_type,
+    isData,
     unc_cfg_dict,
     hist_cfg_dict,
     global_params,
@@ -94,7 +94,7 @@ def DefineWeightForHistograms(
     categories = global_params["categories"]
     isCentral = uncName == "Central"
     total_weight_expression = (
-        analysis.GetWeight("muMu", "", "") if sample_type != "data" else "1"
+        analysis.GetWeight("muMu", "", "") if isData else "1"
     )  # are we sure?
     weight_name = "final_weight"
     if weight_name not in dfw.df.GetColumnNames():
