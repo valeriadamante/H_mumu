@@ -180,8 +180,9 @@ def JetCollectionDef(df):
     #### Jet PreSelection ####
     df = df.Define(
         "Jet_preSel",
-        f"""v_ops::pt(Jet_p4) > 20 && abs(v_ops::eta(Jet_p4))< 4.7 && (Jet_jetId & 2) """,
+        f"""v_ops::pt(Jet_p4) > 20 && abs(v_ops::eta(Jet_p4))< 4.7 && (Jet_passJetIdTight) """, # passJetIdTightLepVeto
     )
+
     # ed on “loose” selection: pT > 15 GeV and |η|<4.7 and passTightLepVetoId and (chEmEF + neEmEF) < 0.9)
     df = df.Define(
         "Jet_preSel_andDeadZoneVetoMap",
@@ -595,7 +596,6 @@ def SaveVarsForNNInput(variables):
     return variables
 
 
-def GetWeight(channel="muMu"):
 def GetWeight(channel="muMu"):
     weights_to_apply = [
         "weight_MC_Lumi_pu",
