@@ -36,3 +36,10 @@ TestModel:
     - custom_CI_signal
   data:
     - custom_CI_data
+
+OnlyData:
+  name: "data only model"
+  backgrounds:
+  signals:
+  data:
+    - Data_Muon
